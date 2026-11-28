@@ -56,7 +56,17 @@ pnpm test
 
 ## 安装
 
-将本仓库放到本机，用 DSH 包管理器把本地包链接进目标 profile，并在 bundle 中启用 `include:dsh-prompt-hub`。启用后侧栏应出现「模板库」。
+```bash
+dsh plugin --profile web add dsh-prompt-hub
+```
+
+或从 GitHub：
+
+```bash
+dsh plugin --profile web add github:encoyang/dsh-prompt-hub
+```
+
+启用后侧栏应出现「模板库」。
 
 开发时也可在插件目录执行：
 

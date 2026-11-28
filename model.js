@@ -2,7 +2,7 @@ const copy = value => structuredClone(value);
 export const UNCATEGORIZED = 'uncategorized';
 /** Allowed built-in category icon ids for persistence and the category editor. */
 export const CATEGORY_ICONS = Object.freeze(['globe', 'image', 'video', 'chart', 'briefcase', 'pen', 'zap', 'folder', 'book', 'star']);
-const DEFAULT_CATEGORY_ICON = Object.freeze({
+export const DEFAULT_CATEGORY_ICON = Object.freeze({
   web: 'globe', image: 'image', video: 'video', data: 'chart', office: 'briefcase',
   content: 'pen', automation: 'zap', [UNCATEGORIZED]: 'folder',
 });

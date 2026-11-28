@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { defineTool } from '@deepseek-ai/dsh-tools';
-import { CATEGORY_ICONS, CUSTOM_ICON_MAX_LENGTH, createInitialState, createPromptHubService, isCategoryIcon, packCategoryIcon } from './model.js';
+import { CATEGORY_ICONS, CUSTOM_ICON_MAX_LENGTH, DEFAULT_CATEGORY_ICON, createInitialState, createPromptHubService, isCategoryIcon, packCategoryIcon } from './model.js';
 import { TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol';
 import { TYPERT_HOST } from './remote.js';
 
@@ -24,10 +24,6 @@ export class PromptHubRemoteService extends TypertRemoteService {
 const variableSchema = z.object({
   name: z.string().min(1).max(60), required: z.boolean(), multiline: z.boolean(), defaultValue: z.string(),
 });
-const defaultCategoryIcon = {
-  web: 'globe', image: 'image', video: 'video', data: 'chart', office: 'briefcase',
-  content: 'pen', automation: 'zap', uncategorized: 'folder',
-};
 export const stateSchema = z.object({
   revision: z.number().int().nonnegative(),
   categories: z.array(z.object({
@@ -38,7 +34,7 @@ export const stateSchema = z.object({
     icon: (() => {
       if (category.icon && isCategoryIcon(category.icon)) return category.icon;
       const packed = category.icon ? packCategoryIcon(category.icon) : '';
-      return packed || defaultCategoryIcon[category.id] || 'folder';
+      return packed || DEFAULT_CATEGORY_ICON[category.id] || 'folder';
     })(),
   }))),
   templates: z.array(z.object({

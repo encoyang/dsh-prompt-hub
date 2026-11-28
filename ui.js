@@ -495,17 +495,30 @@ export function createUI(React, api) {
             h(Button, { kind: 'primary', className: 'ph-card-use', onClick: useTemplate }, t('使用')))));
     }
     function open(type, template) { setMenu(false); setCardMenu(null); setDialog({ type, template }); }
+    function renderLibrarySkeleton() {
+      return h('div', { className: 'ph-grid', role: 'status', 'aria-busy': 'true', 'aria-label': t('正在加载模板…') },
+        [0, 1, 2, 3, 4, 5].map(index => h('article', { key: index, className: 'ph-card ph-card-skeleton', 'aria-hidden': 'true' },
+          h('div', { className: 'ph-card-top' },
+            h('div', { className: 'ph-card-title' },
+              h('span', { className: 'ph-skeleton-fill ph-skeleton-icon' }),
+              h('span', { className: 'ph-skeleton-text ph-skeleton-title' }, h('span', { className: 'ph-skeleton-fill ph-skeleton-bar' })))),
+          h('div', { className: 'ph-card-description ph-skeleton-text ph-skeleton-description' },
+            h('span', { className: 'ph-skeleton-fill ph-skeleton-bar' }),
+            h('span', { className: 'ph-skeleton-fill ph-skeleton-bar ph-skeleton-bar-short' })),
+          h('div', { className: 'ph-card-bottom' },
+            h('span', { className: 'ph-skeleton-fill ph-skeleton-badge' })))));
+    }
     return h('div', { className: 'ph-root' }, h('style', null, api.css || ''),
       h('main', { ref: pageRef, className: 'ph-page' },
         h('div', { className: 'ph-page-lead' }, h('div', { className: 'ph-column' },
           h('header', { className: 'ph-page-head' },
             h('div', null, h('h1', null, t('模板库')), h('p', { className: 'ph-subtitle' }, t('使用提示词模板一键套用'))),
             h('div', { className: 'ph-toolbar' },
-              h(Button, { kind: filter === 'favorites' ? 'favorite' : 'outline', icon: 'star', 'aria-pressed': filter === 'favorites', onClick: () => setFilter(filter === 'favorites' ? 'all' : 'favorites') }, t('收藏夹')),
+              h(Button, { kind: filter === 'favorites' ? 'favorite' : 'outline', icon: 'star', disabled: loading, 'aria-pressed': filter === 'favorites', onClick: () => setFilter(filter === 'favorites' ? 'all' : 'favorites') }, t('收藏夹')),
               h('div', { className: 'ph-split ph-menu-wrap' },
-                h(Button, { kind: 'primary', icon: 'plus', onClick: () => open('edit') }, t('新建模板')),
-                h(Button, { kind: 'primary', icon: 'chevron', 'aria-label': t('更多模板操作'), 'aria-expanded': menu, onClick: () => setMenu(!menu) }),
-                menu && h('div', { className: 'ph-menu' }, h(Button, { icon: 'folder', kind: 'quiet', onClick: () => open('categories') }, t('管理分类')))))))),
+                h(Button, { kind: 'primary', icon: 'plus', disabled: loading, onClick: () => open('edit') }, t('新建模板')),
+                h(Button, { kind: 'primary', icon: 'chevron', disabled: loading, 'aria-label': t('更多模板操作'), 'aria-expanded': menu, onClick: () => setMenu(!menu) }),
+                menu && h('div', { className: 'ph-menu' }, h(Button, { icon: 'folder', kind: 'quiet', disabled: loading, onClick: () => open('categories') }, t('管理分类')))))))),
         h('div', { ref: filtersRef, className: `ph-filters-bar${filtersStuck ? ' is-stuck' : ''}` }, h('div', { className: 'ph-column' },
           h('section', { className: 'ph-filters', 'aria-label': t('筛选模板') },
             h('div', { className: 'ph-tabs', role: 'group', 'aria-label': t('模板分类') },
@@ -515,7 +528,7 @@ export function createUI(React, api) {
         h('div', { className: 'ph-page-body' }, h('div', { className: 'ph-column' },
           error && h('div', { className: 'ph-alert', role: 'alert' }, h('span', null, error), h(Button, { onClick: reload }, t('重试'))),
           loading
-            ? h('div', { className: 'ph-empty', role: 'status' }, h('div', { className: 'ph-spinner' }), h('p', null, t('正在加载模板…')))
+            ? renderLibrarySkeleton()
             : visible.length
               ? h('div', { className: 'ph-grid' }, visible.map(renderTemplateCard))
               : h('div', { className: 'ph-empty' }, h('div', { className: 'ph-empty-icon' }, h(Icon, { name: query ? 'search' : 'book', size: 28 })), h('h3', null, query ? t('没有找到匹配的模板') : filter === 'favorites' ? t('还没有收藏的模板') : t('这里还没有模板')), h('p', null, query ? t('换个关键词，或查看其他分类。') : filter === 'favorites' ? t('收藏常用模板，下次更快找到。') : t('把常用提示词存成模板，随时填写并带入会话。')), h(Button, { onClick: () => query ? setSearch('') : open('edit') }, query ? t('清除搜索') : t('新建模板')))))),

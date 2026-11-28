@@ -4,10 +4,54 @@
   "private": true,
   "type": "module",
   "description": "A profile-wide prompt template library for DeepSeek Harness",
-  "exports": {".": "./index.js", "./client": "./client.js", "./locale/*.json": "./locale/*.json", "./icon": "./icon.svg"},
-  "files": ["index.js", "model.js", "remote.js", "client.js", "cordis.patch.yml", "locale/*.json", "icon.svg", "README.md"],
-  "scripts": {"build": "node build.js", "test": "node --test model.test.js client.test.js client-remote.integration.test.js remote.integration.test.js storage.integration.test.js"},
-  "dependencies": {"zod": "^4.0.0", "@deepseek-ai/dsh-tools": "0.2.3-alpha.2", "@deepseek-ai/dsh-typert-protocol": "0.2.3-alpha.2"},
-  "devDependencies": {"@deepseek-ai/dsh-storage": "0.2.3-alpha.2", "@deepseek-ai/dsh-storage-json": "0.2.3-alpha.2", "@deepseek-ai/dsh-storage-domain": "0.2.3-alpha.2", "@deepseek-ai/dsh-typert-registry": "0.2.3-alpha.2", "@deepseek-ai/dsh-api-gateway": "0.2.3-alpha.2"},
-  "dsh": {"bundle": {"patch": "./cordis.patch.yml"}, "client": {"platform": "web", "immediately": true, "inject": ["@deepseek-ai/dsh-client-ui-conversation", "@deepseek-ai/dsh-client-ui-sidebar", "@deepseek-ai/dsh-client-ui-workspace"]}}
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "model.js",
+    "remote.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node build.js",
+    "test": "node --test model.test.js client.test.js client-remote.integration.test.js remote.integration.test.js storage.integration.test.js"
+  },
+  "dependencies": {
+    "zod": "^4.0.0",
+    "@deepseek-ai/dsh-tools": "0.2.3-alpha.2",
+    "@deepseek-ai/dsh-typert-protocol": "0.2.3-alpha.2"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-storage": "0.2.3-alpha.2",
+    "@deepseek-ai/dsh-storage-json": "0.2.3-alpha.2",
+    "@deepseek-ai/dsh-storage-domain": "0.2.3-alpha.2",
+    "@deepseek-ai/dsh-typert-registry": "0.2.3-alpha.2",
+    "@deepseek-ai/dsh-api-gateway": "0.2.3-alpha.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/encoyang/dsh-prompt-hub.git"
+  }
 }

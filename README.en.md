@@ -56,7 +56,17 @@ Test coverage:
 
 ## Install
 
-Place this repository on disk, link the local package into the target profile with the DSH package manager, and enable `include:dsh-prompt-hub` in the bundle. The sidebar should then show **Template library**.
+```bash
+dsh plugin --profile web add dsh-prompt-hub
+```
+
+Or from GitHub:
+
+```bash
+dsh plugin --profile web add github:encoyang/dsh-prompt-hub
+```
+
+The sidebar should then show **Template library**.
 
 For development you can also run in the plugin directory:
 
